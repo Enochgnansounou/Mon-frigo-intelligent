@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Frigo Intelligent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>Planificateur de Repas Intelligent 🍳</h1>
+        <p>Coche les ingrédients disponibles dans ta cuisine !</p>
+    </header>
+
+    <main>
+        <section class="ingredients-section">
+            <h2>Dans mon frigo, il y a :</h2>
+            <form id="frigo-form" method="POST" action="/">
+                
+                <div class="categorie-ingredients">
+                    <h3>🌾 Féculents</h3>
+                    <label><input type="checkbox" name="ingredients" value="rice" {% if 'rice' in coches %}checked{% endif %}> Riz</label>
+                    <label><input type="checkbox" name="ingredients" value="pasta" {% if 'pasta' in coches %}checked{% endif %}> Pâtes</label>
+                    <label><input type="checkbox" name="ingredients" value="potato" {% if 'potato' in coches %}checked{% endif %}> Pommes de terre</label>
+                    <label><input type="checkbox" name="ingredients" value="bread" {% if 'bread' in coches %}checked{% endif %}> Pain</label>
+                </div>
+
+                <div class="categorie-ingredients">
+                    <h3>🍅 Légumes</h3>
+                    <label><input type="checkbox" name="ingredients" value="tomato" {% if 'tomato' in coches %}checked{% endif %}> Tomate</label>
+                    <label><input type="checkbox" name="ingredients" value="onion" {% if 'onion' in coches %}checked{% endif %}> Oignon</label>
+                    <label><input type="checkbox" name="ingredients" value="garlic" {% if 'garlic' in coches %}checked{% endif %}> Ail</label>
+                    <label><input type="checkbox" name="ingredients" value="carrot" {% if 'carrot' in coches %}checked{% endif %}> Carotte</label>
+                </div>
+
+                <div class="categorie-ingredients">
+                    <h3>🥩 Protéines</h3>
+                    <label><input type="checkbox" name="ingredients" value="egg" {% if 'egg' in coches %}checked{% endif %}> Œuf</label>
+                    <label><input type="checkbox" name="ingredients" value="chicken" {% if 'chicken' in coches %}checked{% endif %}> Poulet</label>
+                    <label><input type="checkbox" name="ingredients" value="beef" {% if 'beef' in coches %}checked{% endif %}> Viande de bœuf</label>
+                    <label><input type="checkbox" name="ingredients" value="tuna" {% if 'tuna' in coches %}checked{% endif %}> Thon en boîte</label>
+                </div>
+
+                <div class="categorie-ingredients">
+                    <h3>🧀 Produits laitiers</h3>
+                    <label><input type="checkbox" name="ingredients" value="cheese" {% if 'cheese' in coches %}checked{% endif %}> Fromage</label>
+                    <label><input type="checkbox" name="ingredients" value="milk" {% if 'milk' in coches %}checked{% endif %}> Lait</label>
+                    <label><input type="checkbox" name="ingredients" value="butter" {% if 'butter' in coches %}checked{% endif %}> Beurre</label>
+                </div>
+
+                <button type="submit" name="action_classique">Trouver des idées simples</button>
+                <button type="submit" name="action_ia" style="background-color: #8e44ad; margin-top: 10px;">✨ Laisser l'IA écrire la recette complète</button>
+            </form>
+        </section>
+
+        <section class="recettes-section">
+            <h2>Tes recettes :</h2>
+            <div class="recettes-container">
+                
+                {% if recettes %}
+                    <p style="color: #27ae60; font-weight: bold; margin-bottom: 10px;">Plats classiques réalisables :</p>
+                    {% for item in recettes %}
+                        <div class="carte-recette">
+                            <h3>🍳 {{ item }}</h3>
+                            <p>Tu as tout ce qu'il faut pour cuisiner ce plat simple !</p>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
+                {% if recette_ia %}
+                    <div class="carte-recette" style="border-left-color: #8e44ad; background-color: #f9f6fc;">
+                        <h3 style="color: #8e44ad;">📝 Fiche Recette de l'IA :</h3>
+                        <p style="white-space: pre-line; font-size: 0.95rem; line-height: 1.5;">{{ recette_ia }}</p>
+                    </div>
+                {% endif %}
+
+                {% if not recettes and not recette_ia %}
+                    <p style="color: #777; font-style: italic;">Coche tes ingrédients et choisis comment tu veux cuisiner !</p>
+                {% endif %}
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
